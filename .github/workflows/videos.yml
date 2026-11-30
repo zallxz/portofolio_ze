@@ -33,6 +33,19 @@ jobs:
         with:
           node-version: 20
 
+      # GitHub's Ubuntu 24.04 runners no longer ship ffmpeg, which the first-frame
+      # covers need. Install it only when a video is still missing its cover.
+      - name: Check for videos without a cover
+        id: covers
+        run: echo "missing=$(node scripts/fetch-videos.mjs --missing-covers | tail -n 1)" >> "$GITHUB_OUTPUT"
+
+      - name: Install ffmpeg
+        if: steps.covers.outputs.missing != '0'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          ffmpeg -version | head -1
+
       - name: Fetch video data
         run: node scripts/fetch-videos.mjs
 

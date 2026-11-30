@@ -7,6 +7,7 @@
 //
 //   node scripts/fetch-videos.mjs            fetch live data and update videos.json
 //   node scripts/fetch-videos.mjs --offline  parse only, print what would be fetched
+//   node scripts/fetch-videos.mjs --missing-covers  print how many videos still need a cover
 import { readFile, writeFile, access, mkdir } from "node:fs/promises";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
@@ -104,6 +105,16 @@ async function main() {
   const { posts, handles } = parse(html);
   console.log(`Found ${posts.length} video posts and ${handles.length} partners in index.html`);
   if (offline) { console.log(JSON.stringify({ posts, handles }, null, 2)); return; }
+  if (process.argv.includes("--missing-covers")) {
+    /* prints how many videos still need a first-frame cover, so the workflow installs ffmpeg only then */
+    let n = 0;
+    for (const p of posts) {
+      if (p.poster) continue;
+      try { await access(new URL(`posters/${p.id}.webp`, ROOT)); } catch { n++; }
+    }
+    console.log(n);
+    return;
+  }
 
   let prev = { videos: {}, avatars: {} };
   try { prev = JSON.parse(await readFile(OUT, "utf8")); } catch {}
