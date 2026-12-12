@@ -1,30 +1,6 @@
 {
- "updated": "2026-12-12T10:22:46.049Z",
+ "updated": "2026-12-12T10:26:27.156Z",
  "videos": {
-  "2118450164436492431": {
-   "mp4": [
-    {
-     "url": "https://video.twimg.com/amplify_video/2118448747436998656/vid/avc1/480x270/qYw-gq5-EsjwyJcm.mp4?tag=29",
-     "bitrate": 256000
-    },
-    {
-     "url": "https://video.twimg.com/amplify_video/2118448747436998656/vid/avc1/640x360/LKI4wxiURG2RruzJ.mp4?tag=29",
-     "bitrate": 832000
-    },
-    {
-     "url": "https://video.twimg.com/amplify_video/2118448747436998656/vid/avc1/1280x720/fwwLy7QgcEdA_Yvs.mp4?tag=29",
-     "bitrate": 2176000
-    },
-    {
-     "url": "https://video.twimg.com/amplify_video/2118448747436998656/vid/avc1/1920x1080/7VaD_-gY2EssQepo.mp4?tag=29",
-     "bitrate": 10368000
-    }
-   ],
-   "thumb": "https://pbs.twimg.com/amplify_video_thumb/2118448747436998656/img/RcZU9NBmUps-2hPY.jpg",
-   "w": 1920,
-   "h": 1080,
-   "dur": 152.3
-  },
   "2130928572890333512": {
    "mp4": [
     {
@@ -48,6 +24,30 @@
    "w": 1920,
    "h": 836,
    "dur": 97.75
+  },
+  "2118450164436492431": {
+   "mp4": [
+    {
+     "url": "https://video.twimg.com/amplify_video/2118448747436998656/vid/avc1/480x270/qYw-gq5-EsjwyJcm.mp4?tag=29",
+     "bitrate": 256000
+    },
+    {
+     "url": "https://video.twimg.com/amplify_video/2118448747436998656/vid/avc1/640x360/LKI4wxiURG2RruzJ.mp4?tag=29",
+     "bitrate": 832000
+    },
+    {
+     "url": "https://video.twimg.com/amplify_video/2118448747436998656/vid/avc1/1280x720/fwwLy7QgcEdA_Yvs.mp4?tag=29",
+     "bitrate": 2176000
+    },
+    {
+     "url": "https://video.twimg.com/amplify_video/2118448747436998656/vid/avc1/1920x1080/7VaD_-gY2EssQepo.mp4?tag=29",
+     "bitrate": 10368000
+    }
+   ],
+   "thumb": "https://pbs.twimg.com/amplify_video_thumb/2118448747436998656/img/RcZU9NBmUps-2hPY.jpg",
+   "w": 1920,
+   "h": 1080,
+   "dur": 152.3
   },
   "2130772904719900970": {
    "mp4": [
