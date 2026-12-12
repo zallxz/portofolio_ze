@@ -375,9 +375,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
    The first video plays silently in the header, so put your best work first.
    Duration and date are read from the post automatically.
    A line with x:"" shows as "Coming soon".
-   poster = optional local cover. Without one, the page uses posters/<post id>.webp,
-            the video's first frame, which the "Refresh video data" action saves
-            automatically; until that file exists, the thumbnail comes from X.
+   poster = optional local cover. Without one, the thumbnail comes from X.
    mobilePoster = optional square still for the film when it leads the header.
    Highlights shows films with a winning entry in AWARDS.
    Each tab shows the newest films first, six at a time.
@@ -435,7 +433,6 @@ const postDate = id => {
 VIDEOS.forEach(v => {
   const m = String(v.x || "").match(X_RE);
   if (m) { v.user = m[1]; v.tid = m[2]; v.date = postDate(m[2]); }
-  if (!v.poster && v.tid) v.poster = `posters/${v.tid}.webp`; /* first frame, saved by scripts/fetch-videos.mjs */
 });
 /* attach each award to its video, so tiles and the player can show it */
 const WON = /^(winner|1st|first|grand prize|gold|best)\b/i;
