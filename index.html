@@ -299,12 +299,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
     <video id="hvideo" muted loop playsinline preload="none" aria-hidden="true"></video>
     <span class="grain" aria-hidden="true"></span>
     <h1 class="title" translate="no">izesaki</h1>
-    <button class="play" id="hplay" hidden>
-      <span class="pl">
-        <svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18"/><path d="M15.5 12.5l10 6.5-10 6.5z"/></svg>
-        <span><em>Latest film</em><b id="htitle" translate="no"></b><small id="hmeta"></small></span>
-      </span>
-    </button>
   </div>
 
   <div class="subs">
@@ -615,15 +609,9 @@ if (lead > -1) safely("header", () => {
     poster.addEventListener("error", () => getX(v).then(info => { if (info?.thumb) poster.src = info.thumb; }), { once: true });
     poster.src = v.poster;
   }
-  $("#htitle").textContent = v.title;
-  $("#hmeta").textContent = single(v.cat);
-  $("#hplay").setAttribute("aria-label", "Play " + v.title);
-  $("#hplay").hidden = false;
-  $("#hplay").onclick = () => openAt(lead);
   getX(v).then(info => {
     if (!info) return;
     if (!v.poster && info.thumb) poster.src = info.thumb;
-    if (info.dur) $("#hmeta").textContent = single(v.cat) + ", " + fmtDur(info.dur);
     if (reduceMotion || saveData) return; /* the still frame is enough */
     hvideo.addEventListener("playing", () => hvideo.classList.add("on"), { once: true });
     attach(hvideo, info.bg, () => {
