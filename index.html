@@ -31,246 +31,132 @@
 <link rel="preconnect" href="https://api.fxtwitter.com" crossorigin>
 <link rel="preconnect" href="https://video.twimg.com">
 <link rel="preconnect" href="https://pbs.twimg.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
-<noscript><style>.title{opacity:1!important}</style></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  color-scheme:dark;
-  --bg:#0c0c0c;
-  --raise:#191919;
-  --line:#333;
-  --text:#ededed;
-  --muted:#a3a3a3;
-  --cinema:#000;
-  --cinema-text:#f2f2f2;
-  --cinema-muted:#9d9d9d;
-  --pad:clamp(16px,3vw,40px);
-  --ease:cubic-bezier(.2,.8,.2,1);
-}
-*{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:dark;--bg:#000;--fg:#fff;--mid:#8a8a8a;--rule:#2a2a2a;--pad:clamp(16px,3.2vw,48px);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;background:var(--bg)}
-body{background:var(--bg);color:var(--text);font-family:'Archivo',system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-img{display:block}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 'Inter Tight',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
-:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-::selection{background:var(--text);color:var(--bg)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
+::selection{background:var(--fg);color:var(--bg)}
 
-/* ---------- hero: a letterboxed frame, the lead film plays in the picture area ---------- */
-.hero{background:var(--cinema);color:var(--cinema-text)}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 var(--pad);min-height:clamp(52px,8vh,84px);font-size:.9rem}
-.jump{display:flex;gap:22px;color:var(--cinema-muted)}
-.jump a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
-.jump a:hover{color:var(--cinema-text)}
-.socials{display:flex;gap:22px;font-weight:600}
-.socials a{text-decoration:none}
-.socials a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
-
-.screen{position:relative;height:calc(100vw / 2.39);max-height:calc(100vh - 230px);min-height:300px;overflow:hidden;background:var(--cinema)}
-@supports (height:100svh){.screen{max-height:calc(100svh - 230px)}}
-.screen img,.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.screen img:not([src]){visibility:hidden}
-.screen video{opacity:0;transition:opacity 1.2s}
-.screen video.on{opacity:1}
-.screen::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse 70% 58% at 0% 100%,rgba(0,0,0,.86),transparent 90%),
-    linear-gradient(to top,rgba(0,0,0,.35),rgba(0,0,0,.12) 45%,rgba(0,0,0,.22))}
-
-.title{
-  position:absolute;inset:0;z-index:1;display:grid;place-items:center;pointer-events:none;
-  font-weight:800;font-stretch:125%;
-  font-size:min(18vw,260px);line-height:.9;letter-spacing:-.05em;white-space:nowrap;
-  opacity:0;
-}
-.ready .title{opacity:1;animation:widen 1.7s var(--ease) both}
-@keyframes widen{
-  from{font-stretch:62%;letter-spacing:-.015em}
-  to{font-stretch:125%;letter-spacing:-.05em}
-}
-.play{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;padding:var(--pad)}
-.play:focus-visible{outline-offset:-6px}
-.play .pl{display:inline-flex;align-items:center;gap:14px}
-.play .pl span{display:flex;flex-direction:column;line-height:1.25}
-.play .pl em,.play .pl small{font-style:normal;font-size:.875rem;color:#d0d0d0}
-.play .pl b{font-weight:700;letter-spacing:-.015em}
-.play svg{width:44px;height:44px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;transition:transform .3s var(--ease)}
-.play svg path{fill:currentColor;stroke:none}
-.play:hover svg{transform:scale(1.08)}
-.play:hover .pl b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
-
-/* the bio sits in the lower bar, set like burned-in subtitles */
-.subs{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:clamp(96px,14vh,140px);padding:16px var(--pad) 26px;text-align:center}
-.subs p{max-width:48ch;font-size:clamp(1rem,1.6vw,1.25rem);font-weight:500;font-stretch:96%;line-height:1.35}
-
+/* ---------- header: the lead film plays behind the name ---------- */
+.hero{position:relative;height:40svh;min-height:300px;max-height:520px;overflow:hidden;isolation:isolate;background:#000}
+.hero img,.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero img:not([src]){visibility:hidden}
+.hero video{opacity:0;transition:opacity 1.2s}
+.hero video.on{opacity:1}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 45% at 50% 50%,rgba(0,0,0,.45),transparent 75%),linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 25%,rgba(0,0,0,0) 70%,rgba(0,0,0,.7))}
+.grain{position:absolute;inset:-50%;z-index:-1;pointer-events:none;opacity:.12;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+.top{position:relative;z-index:1;display:flex;justify-content:space-between;gap:20px;padding:22px var(--pad);font-size:.95rem}
+.top nav{display:flex;gap:clamp(16px,3vw,32px)}
+.top a{text-decoration:none;color:rgba(255,255,255,.75)}
+.top a:hover{color:#fff}
+.title{position:absolute;inset:0;padding-top:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.title h1{font-weight:600;font-size:clamp(3.4rem,9vw,8.5rem);line-height:.9;letter-spacing:-.06em}
+.title p{margin-top:clamp(14px,1.6vw,22px);padding:0 var(--pad);font-size:clamp(1rem,1.4vw,1.2rem);color:rgba(255,255,255,.82);letter-spacing:-.01em}
 @media (max-width:640px){
-  .jump{width:100%;gap:24px;font-size:.9375rem}
-  .jump a[href="#contact"]{margin-inline-start:auto;color:var(--cinema-text)}
-  .socials{display:none}
-  .screen{height:auto;aspect-ratio:1;max-height:none;min-height:0}
-  .title{font-size:21vw}
-}
-
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border:1px solid var(--line);border-radius:999px;font-weight:600;text-decoration:none;transition:border-color .2s}
-.btn:hover{border-color:var(--text)}
-.more{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:clamp(48px,6vw,72px);padding:0 var(--pad)}
-.more span{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
-
-/* film grain over the header frame: barely there, but it makes the still read as cinema */
-.screen .grain{position:absolute;inset:-50%;z-index:1;pointer-events:none;opacity:.09;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation:grain 1s steps(6) infinite}
-@keyframes grain{
-  0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}
-  60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}
+  .hero{height:25svh;min-height:210px}
+  .title{padding-top:34px}
+  .top nav.social{display:none}
 }
 
 /* ---------- work ---------- */
-#work{margin-top:clamp(56px,7vw,96px)}
-.whead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:0 var(--pad) clamp(14px,2vw,22px)}
-.whead h2{font-size:clamp(1.6rem,3.2vw,2.6rem);font-weight:800;font-stretch:118%;line-height:1;letter-spacing:-.04em}
-.whead p{font-size:.9rem;color:var(--muted)}
-.filters{
-  position:sticky;top:0;z-index:30;
-  display:flex;gap:28px;
-  padding:14px var(--pad);
-  overflow-x:auto;scrollbar-width:none;
-  background:var(--bg);border-bottom:1px solid var(--line);
-}
-.filters::-webkit-scrollbar{display:none}
-.f{flex:none;font-weight:500;color:var(--muted);padding:2px 0}
-.f:hover{color:var(--text)}
-.f[aria-pressed="true"]{color:var(--text);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:7px}
-.f span{margin-left:6px;font-size:.8em;font-variant-numeric:tabular-nums;color:var(--muted)}
-.f.hl{font-weight:700;font-stretch:112%}
-.f.hl::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:currentColor;vertical-align:.12em}
-.filters .sep{flex:none;width:1px;background:var(--line);margin:2px -6px}
-
-.grid{
-  display:grid;
-  /* 3, 2 or 1 columns: all divide 6, so a page of films always ends on a full row */
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:44px 20px;
-  padding:32px var(--pad) 0;
-}
-@media (max-width:1040px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.grid{grid-template-columns:1fr}}
+#work{padding-top:clamp(56px,7vw,104px)}
+.wh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding:0 var(--pad) clamp(20px,3vw,36px)}
+.wh h2{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:500;line-height:1;letter-spacing:-.04em}
+.filters{display:flex;gap:22px;flex-wrap:wrap}
+.f{color:var(--mid);padding:8px 0}
+.f:hover{color:var(--fg)}
+.f[aria-pressed="true"]{color:var(--fg);text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+.f sup{font-size:.7em;margin-left:2px;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,72px) clamp(12px,1.6vw,24px);padding:0 var(--pad)}
 .tile{display:flex;flex-direction:column;gap:12px;width:100%}
-.thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--raise)}
-.thumb.wait::before{content:"";position:absolute;inset:0;
-  background:linear-gradient(100deg,transparent 30%,rgba(127,127,127,.12) 50%,transparent 70%) 0 0/250% 100%;
-  animation:shine 1.4s linear infinite}
-@keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
-.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s,transform .6s var(--ease)}
+.thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0d0d0d;margin-bottom:6px}
+.thumb img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06);opacity:0;transition:opacity .4s,filter .6s,transform 1.2s var(--ease)}
 .thumb img.on{opacity:1}
-.thumb em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:.9rem;color:var(--muted)}
-.thumb .dur{position:absolute;right:8px;bottom:8px;padding:2px 7px;border-radius:3px;background:rgba(0,0,0,.72);color:#fff;font-size:.75rem;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.5}
-.thumb .dur:empty{display:none}
-.meta{display:flex;flex-direction:column;gap:2px}
-.meta b{font-weight:600;font-size:1.05rem;line-height:1.25}
-.meta .sub{font-size:.85rem;color:var(--muted)}
-.meta .aw{font-size:.85rem;font-weight:700;font-stretch:110%}
-.meta .aw.dim{font-weight:500;font-stretch:100%;color:var(--muted)}
+.thumb em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;color:var(--mid)}
+.tile h3{font-weight:500;font-size:clamp(1.15rem,1.8vw,1.5rem);line-height:1.15;letter-spacing:-.03em}
+.mt{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--mid);font-size:.95rem;font-variant-numeric:tabular-nums}
+.mt .aw{color:var(--fg)}
 .tile[disabled]{cursor:default}
-.tile[disabled] b{color:var(--muted)}
-.tile:focus-visible{outline:none}
-.tile:focus-visible .thumb{outline:2px solid var(--text);outline-offset:3px}
-/* play mark that appears over a film on hover / keyboard focus */
-.thumb .pi{position:absolute;inset:0;z-index:1;display:grid;place-items:center;background:rgba(0,0,0,.28);opacity:0;transition:opacity .3s var(--ease)}
-.thumb .pi svg{width:54px;height:54px;fill:none;stroke:#fff;stroke-width:1.4;transform:scale(.9);transition:transform .4s var(--ease)}
-.thumb .pi svg path{fill:#fff;stroke:none}
-.tile:focus-visible .pi{opacity:1}
-.tile:focus-visible .pi svg{transform:none}
-/* tiles rise in as they scroll into view */
-.js-reveal .tile{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.js-reveal .tile.in{opacity:1;transform:none}
+.tile[disabled] h3{color:var(--mid)}
 @media (hover:hover){
-  .tile:not([disabled]):hover .pi{opacity:1}
-  .tile:not([disabled]):hover .pi svg{transform:none}
-  .tile:not([disabled]):hover img{transform:scale(1.03)}
-  .tile:not([disabled]):hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+  .tile:not([disabled]):hover img{filter:none;transform:scale(1.025)}
+  .tile:not([disabled]):hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em}
+}
+.tile:focus-visible{outline:none}
+.tile:focus-visible .thumb{outline:1px solid var(--fg);outline-offset:4px}
+.tile:focus-visible img{filter:none}
+.more{display:flex;justify-content:center;padding:clamp(40px,5vw,64px) var(--pad) 0}
+.more button{min-height:48px;padding:0 28px;border:1px solid #444;transition:border-color .2s}
+.more button:hover{border-color:var(--fg)}
+@media (max-width:700px){
+  .grid{gap:22px 10px}
+  .tile{gap:6px}
+  .thumb{margin-bottom:2px}
+  .tile h3{font-size:.95rem;letter-spacing:-.02em}
+  .mt{gap:0 8px;font-size:.75rem}
 }
 
-/* ---------- end credits: the page closes the way it opened, on black ---------- */
-.credits{margin-top:clamp(72px,9vw,128px);background:var(--cinema);color:var(--cinema-text);text-align:center}
-.cta{padding:clamp(80px,11vw,140px) var(--pad) 0}
-.cta .open{display:inline-flex;align-items:center;gap:10px;margin:0 auto 22px;font-size:.9rem;color:var(--cinema-muted)}
-.cta .open i{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 3px rgba(61,220,132,.18)}
-.cta h2{max-width:15ch;margin:0 auto;font-size:clamp(2.2rem,6.4vw,5rem);font-weight:800;font-stretch:118%;line-height:.96;letter-spacing:-.04em}
-.cta p{max-width:44ch;margin:20px auto 0;color:var(--cinema-muted)}
-.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:32px}
-.links a{display:inline-flex;align-items:center;padding:11px 22px;border:1px solid #444;border-radius:999px;font-weight:600;text-decoration:none;transition:border-color .2s,background-color .2s}
-.links a:hover{border-color:var(--cinema-text)}
-.links a.main{background:var(--cinema-text);border-color:var(--cinema-text);color:var(--cinema)}
-.links a.main:hover{background:#fff}
-.links a svg{width:16px;height:16px;margin-left:8px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
-.links a:hover svg{transform:translate(2px,-2px)}
-@media (max-width:480px){
-  .links{display:grid;grid-template-columns:1fr 1fr;max-width:360px;margin-inline:auto}
-  .links a{justify-content:center}
-  .links a.main{grid-column:1/-1}
-}
+/* ---------- recognition ---------- */
+#recognition{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);padding:clamp(88px,12vw,168px) var(--pad) 0}
+#recognition h2{font-size:.95rem;font-weight:400;color:var(--mid);grid-column:1/-1;margin-bottom:-1em}
+#recognition .big{font-size:clamp(1.8rem,4vw,3.4rem);font-weight:400;line-height:1.06;letter-spacing:-.045em}
+#recognition .d{color:var(--mid);max-width:42ch;align-self:end}
+#recognition .d p+p{margin-top:12px}
+#recognition .d a,#recognition .d button{color:var(--fg);text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+@media (max-width:760px){#recognition{grid-template-columns:1fr}}
 
-.partners{margin-top:clamp(64px,8vw,112px);padding:0 var(--pad)}
-.partners h2{font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cinema-muted)}
-.partners ul{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 44px;margin-top:22px;list-style:none}
-.pt{display:inline-flex;align-items:center;gap:12px;text-decoration:none;text-align:left}
-.pt .av{position:relative;width:34px;height:34px;flex:none;border-radius:50%;overflow:hidden;background:#1d1d1d;display:grid;place-items:center;font-size:.85rem;font-weight:700;color:var(--cinema-muted)}
-.pt .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);opacity:.85;transition:filter .3s,opacity .3s}
-.pt:hover .av img,.pt:focus-visible .av img{filter:none;opacity:1}
-.pt .av::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
-.pt span{display:flex;flex-direction:column;line-height:1.2}
-.pt b{font-weight:700;font-stretch:110%;font-size:1.05rem}
-.pt small{font-size:.8rem;color:var(--cinema-muted)}
-.pt:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
-
-.foot{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(64px,8vw,112px);padding:22px var(--pad) 26px;border-top:1px solid #262626;font-size:.9rem;color:var(--cinema-muted);text-align:left}
-.foot a{text-underline-offset:4px}
-.foot a:hover{color:var(--cinema-text)}
+/* ---------- contact ---------- */
+#contact{padding:clamp(120px,16vw,220px) var(--pad) 0}
+#contact .o{color:var(--mid)}
+#contact a.big{display:inline-block;margin-top:14px;font-size:clamp(2.6rem,8vw,7rem);font-weight:500;line-height:1;letter-spacing:-.06em;text-decoration-thickness:1px;text-underline-offset:.14em}
+#contact a.big:hover{text-decoration-thickness:2px}
+.so{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;color:var(--mid)}
+.so a:hover{color:var(--fg)}
+.partners{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;margin-top:clamp(88px,10vw,140px);padding-top:20px;border-top:1px solid var(--rule);color:var(--mid);font-size:.95rem;list-style:none}
+.partners a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg)}
+.partners .av{position:relative;width:26px;height:26px;flex:none;border-radius:50%;overflow:hidden;background:#1d1d1d}
+.partners .av img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .3s}
+.partners a:hover .av img{filter:none}
+footer{display:flex;justify-content:space-between;gap:16px;padding:28px 0 32px;color:var(--mid);font-size:.9rem}
 
 /* ---------- player ---------- */
-.player{
-  position:fixed;inset:0;z-index:100;background:var(--cinema);color:var(--cinema-text);
-  display:flex;align-items:center;justify-content:center;
-  padding:12px var(--pad);
-  opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s;
-}
+.player{position:fixed;inset:0;z-index:100;background:#000;display:flex;align-items:center;justify-content:center;padding:12px var(--pad);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
 .player.open{opacity:1;visibility:visible;transition:opacity .25s}
 .pbox{--r:1.7778;display:flex;flex-direction:column;width:min(100%,calc((100vh - 150px)*var(--r)))}
 @supports (height:100dvh){.pbox{width:min(100%,calc((100dvh - 150px)*var(--r)))}}
-.pbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:8px}
-.pbar h2{font-size:1rem;font-weight:600;line-height:1.25}
-.pbar p{font-size:.85rem;color:var(--cinema-muted)}
-.frame{width:100%;aspect-ratio:var(--r);background:var(--cinema)}
-.frame video{display:block;width:100%;height:100%;border:0;background:var(--cinema);object-fit:contain}
-.frame .wait{display:grid;place-items:center;height:100%;color:var(--cinema-muted);font-size:.9rem}
-.fail{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;background:var(--cinema) center/cover}
-.fail::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.78)}
-.fail p,.fail div{position:relative;max-width:34ch;font-size:.95rem}
+.pbar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:10px}
+.pbar h2{font-size:1.1rem;font-weight:500;line-height:1.25}
+.pbar p{font-size:.9rem;color:var(--mid)}
+.paward{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:3px;font-size:.9rem}
+.paward a{color:var(--mid)}
+.paward a:hover{color:var(--fg)}
+.pact{display:flex;align-items:center;gap:20px;flex:none}
+.pact a,.pact button{font-size:.9rem;color:var(--mid);min-height:44px;display:inline-flex;align-items:center}
+.pact a:hover,.pact button:hover{color:var(--fg)}
+.frame{width:100%;aspect-ratio:var(--r);background:#000}
+.frame video{display:block;width:100%;height:100%;background:#000;object-fit:contain}
+.frame .wait{display:grid;place-items:center;height:100%;color:var(--mid);font-size:.9rem}
+.fail{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;background:#000 center/cover}
+.fail::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.8)}
+.fail p,.fail div{position:relative;max-width:34ch}
 .fail div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.retry{display:inline-block;padding:9px 18px;border:1px solid var(--cinema-muted);border-radius:999px;font-weight:600;font-size:.9rem;text-decoration:none}
-.retry:hover{border-color:var(--cinema-text)}
-.pnav{display:flex;justify-content:center;align-items:center;gap:8px;padding-top:6px}
-.pnav span{min-width:4.5em;text-align:center;font-size:.85rem;color:var(--cinema-muted);font-variant-numeric:tabular-nums}
-.ib{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--cinema-muted);transition:color .2s,background-color .2s}
-.ib:hover{color:var(--cinema-text);background:rgba(255,255,255,.1)}
-.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-#pclose{margin-right:-11px}
-.pact{display:flex;align-items:center;gap:12px;flex:none}
-.pext{font-size:.85rem;color:var(--cinema-muted);text-underline-offset:4px}
-.pext:hover{color:var(--cinema-text)}
-.paward{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:3px;font-size:.85rem;color:var(--cinema-text)}
-.paward b{font-weight:700;font-stretch:110%}
-.paward a{color:var(--cinema-muted);text-underline-offset:4px;text-decoration-thickness:1px}
-.paward a:hover{color:var(--cinema-text)}
+.retry{display:inline-block;padding:9px 18px;border:1px solid #555;font-size:.9rem;text-decoration:none}
+.retry:hover{border-color:var(--fg)}
+.pnav{display:flex;justify-content:space-between;align-items:center;padding-top:8px;color:var(--mid);font-size:.9rem;font-variant-numeric:tabular-nums}
+.pnav button{min-height:44px;color:var(--mid)}
+.pnav button:hover{color:var(--fg)}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .ready .title{animation:none}
-  .thumb.wait::before{animation:none}
-  .screen .grain{animation:none}
-  .js-reveal .tile{opacity:1;transform:none}
+  .grain{animation:none}
   *{transition:none!important}
 }
 </style>
@@ -278,89 +164,57 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 <body>
 
 <header class="hero" id="top">
-  <div class="bar">
-    <nav class="jump" aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#awards">Awards</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <nav class="socials" aria-label="Social">
+  <img id="hposter" fetchpriority="high" alt="">
+  <video id="hvideo" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <span class="grain" aria-hidden="true"></span>
+  <div class="top">
+    <nav aria-label="Sections"><a href="#work">Work</a><a href="#recognition" id="navrec">Recognition</a><a href="#contact">Contact</a></nav>
+    <nav class="social" aria-label="Social">
       <a href="https://x.com/izesaki" target="_blank" rel="noopener">X</a>
       <a href="https://www.instagram.com/izesaki" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.tiktok.com/@izesaki" target="_blank" rel="noopener">TikTok</a>
     </nav>
   </div>
-
-  <div class="screen" id="screen">
-    <picture>
-      <source id="hposter-mobile" media="(max-width: 640px)">
-      <img id="hposter" fetchpriority="high" alt="">
-    </picture>
-    <video id="hvideo" muted loop playsinline preload="none" aria-hidden="true"></video>
-    <span class="grain" aria-hidden="true"></span>
-    <h1 class="title" translate="no">izesaki</h1>
-    <button class="play" id="hplay" hidden>
-      <span class="pl">
-        <svg viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18"/><path d="M15.5 12.5l10 6.5-10 6.5z"/></svg>
-        <span><em>Latest film</em><b id="htitle" translate="no"></b><small id="hmeta"></small></span>
-      </span>
-    </button>
-  </div>
-
-  <div class="subs">
-    <p>I make short films, music videos, and ads with AI.</p>
+  <div class="title">
+    <h1 translate="no">izesaki</h1>
+    <p>I make short films, music videos and ads with AI.</p>
   </div>
 </header>
 
-<main>
-  <section id="work" aria-labelledby="workh">
-    <div class="whead"><h2 id="workh">Selected work</h2><p id="wcount"></p></div>
-    <nav class="filters" id="awards" aria-label="Filter work"></nav>
-    <div class="grid" id="grid"></div>
-    <div class="more" id="more" hidden>
-      <button class="btn" id="morebtn" type="button"></button>
-      <span id="morecount"></span>
-    </div>
-  </section>
+<main id="work" aria-labelledby="workh">
+  <div class="wh"><h2 id="workh">Work</h2><div class="filters" id="filters" role="toolbar" aria-label="Filter work"></div></div>
+  <div class="grid" id="grid"></div>
+  <div class="more" id="more" hidden><button type="button" id="morebtn"></button></div>
 </main>
 
-<div class="credits" id="contact">
-  <section class="cta" aria-labelledby="ctah">
-    <p class="open"><i aria-hidden="true"></i>Open to commissions and collaborations</p>
-    <h2 id="ctah">Have a project in mind?</h2>
-    <p>Send me your idea and I’ll tell you how I’d make it.</p>
-    <div class="links">
-      <a class="main" href="https://x.com/izesaki" target="_blank" rel="noopener">Discuss a project on X<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-      <a href="https://www.instagram.com/izesaki" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.tiktok.com/@izesaki" target="_blank" rel="noopener">TikTok</a>
-    </div>
-  </section>
+<section id="recognition" aria-labelledby="rch" hidden>
+  <h2 id="rch">Recognition</h2>
+  <p class="big" id="rbig"></p>
+  <div class="d" id="rd"></div>
+</section>
 
-  <section class="partners" aria-labelledby="ptn">
-    <h2 id="ptn">Partners</h2>
-    <ul id="partner"></ul>
-  </section>
-
-  <footer class="foot">
-    <span>© <span id="year">2026</span> izesaki</span>
-    <a href="#top">Back to top</a>
-  </footer>
-</div>
+<section id="contact" aria-labelledby="cth">
+  <p class="o" id="cth">Open to commissions and collaborations.</p>
+  <a class="big" href="https://x.com/izesaki" target="_blank" rel="noopener">Message me on X</a>
+  <div class="so"><span>Or find me on</span><a href="https://www.instagram.com/izesaki" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@izesaki" target="_blank" rel="noopener">TikTok</a></div>
+  <ul class="partners" id="partners"><li>Partners</li></ul>
+  <footer><span>© <span id="year">2026</span> izesaki</span><a href="#top">Back to top</a></footer>
+</section>
 
 <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="ptitle" aria-hidden="true">
  <div class="pbox" id="pbox">
   <div class="pbar">
     <div><h2 id="ptitle" translate="no"></h2><p id="pmeta"></p><div class="paward" id="paward" hidden></div></div>
     <div class="pact">
-      <a class="pext" id="pext" href="#" target="_blank" rel="noopener">Open on X</a>
-      <button class="ib" id="pclose" aria-label="Close video"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <a id="pext" href="#" target="_blank" rel="noopener">Open on X</a>
+      <button id="pclose" type="button">Close</button>
     </div>
   </div>
   <div class="frame" id="frame"></div>
   <div class="pnav">
-    <button class="ib" id="pprev" aria-label="Previous video"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="pprev" type="button">Previous</button>
     <span id="pcount"></span>
-    <button class="ib" id="pnext" aria-label="Next video"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button id="pnext" type="button">Next</button>
   </div>
  </div>
 </div>
@@ -375,8 +229,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
    Duration and date are read from the post automatically.
    A line with x:"" shows as "Coming soon".
    poster = optional local cover. Without one, the thumbnail comes from X.
-   mobilePoster = optional square still for the film when it leads the header.
-   Highlights shows films with a winning entry in AWARDS.
    Each tab shows the newest films first, six at a time.
    Awards are listed in AWARDS below and linked to a video by its post link.
 ======================================== */
@@ -420,13 +272,13 @@ const PARTNERS = [
 /* ========================================= */
 
 const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const X_RE = /(?:x|twitter)\.com\/([^\/?#]+)\/status\/(\d+)/i;
 if ($("#year")) $("#year").textContent = new Date().getFullYear();
 
 /* an X post id carries its own timestamp, so the month comes for free */
 const postDate = id => {
-  try { return new Date(Number((BigInt(id) >> 22n) + 1288834974657n)).toLocaleDateString("en", { month: "short", year: "numeric" }); }
+  try { return new Date(Number((BigInt(id) >> 22n) + 1288834974657n)).toLocaleDateString("en-GB", { month: "short", year: "numeric" }); }
   catch { return ""; }
 };
 VIDEOS.forEach(v => {
@@ -439,14 +291,12 @@ AWARDS.forEach(a => {
   const m = String(a.film || "").match(X_RE);
   a.tid = m ? m[2] : "";
   a.won = WON.test(a.place);
-  a.label = [a.place, a.what || a.event].filter(Boolean).join(" · ");
+  a.label = [a.place, a.what].filter(Boolean).join(", ") + (a.event ? ", " + a.event : "");
   const v = a.tid && VIDEOS.find(v => v.tid === a.tid);
   if (v && (!v.award || (a.won && !v.award.won))) v.award = a;
 });
-const isHL = v => Boolean(v.award?.won);
 const soon = v => !v.tid;
 const single = c => c.replace(/s$/, "");
-const subline = v => [single(v.cat), v.date].filter(Boolean).join(", ");
 const fmtDur = s => { s = Math.round(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const saveData = !!(navigator.connection && navigator.connection.saveData);
@@ -569,19 +419,13 @@ function attach(video, urls, onGiveUp){
   video.src = urls[0];
 }
 
-Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))])
-  .then(() => document.documentElement.classList.add("ready"));
 
 /* ---------- partners ---------- */
 safely("partners", () => {
-  const list = $("#partner, #partners, .partners ul");
-  if (!list) return;
-  list.innerHTML = PARTNERS.map((p, i) => `
-    <li><a class="pt" href="https://x.com/${esc(p.handle)}" target="_blank" rel="noopener">
-      <span class="av" aria-hidden="true">${esc(p.name.charAt(0))}<img alt="" data-p="${i}" loading="lazy"></span>
-      <span><b>${esc(p.name)}</b><small>@${esc(p.handle)}</small></span>
-    </a></li>`).join("");
-  list.querySelectorAll("img").forEach(img => {
+  $("#partners").insertAdjacentHTML("beforeend", PARTNERS.map((p, i) => `
+    <li><a href="https://x.com/${esc(p.handle)}" target="_blank" rel="noopener">
+      <span class="av" aria-hidden="true"><img alt="" data-p="${i}" loading="lazy"></span>${esc(p.name)}</a></li>`).join(""));
+  document.querySelectorAll("#partners img").forEach(img => {
     const p = PARTNERS[+img.dataset.p];
     let refreshed = false;
     img.onerror = () => {
@@ -601,174 +445,89 @@ safely("partners", () => {
 
 /* ---------- header film ---------- */
 const player = $("#player");
-const lead = VIDEOS.findIndex(v => !soon(v));
 const hvideo = $("#hvideo");
 let heroVisible = true;
 function heroPlay(){
-  if (hvideo && hvideo.getAttribute("src") && heroVisible && !player.classList.contains("open")) hvideo.play().catch(() => {});
+  if (hvideo.getAttribute("src") && heroVisible && !player.classList.contains("open")) hvideo.play().catch(() => {});
 }
-if (lead > -1) safely("header", () => {
-  const v = VIDEOS[lead];
+const lead = VIDEOS.find(v => !soon(v));
+if (lead) safely("header", () => {
   const poster = $("#hposter");
-  if (v.mobilePoster) $("#hposter-mobile").srcset = v.mobilePoster;
-  if (v.poster) {
-    poster.addEventListener("error", () => getX(v).then(info => { if (info?.thumb) poster.src = info.thumb; }), { once: true });
-    poster.src = v.poster;
+  if (lead.poster) {
+    poster.addEventListener("error", () => getX(lead).then(info => { if (info?.thumb) poster.src = info.thumb; }), { once: true });
+    poster.src = lead.poster;
   }
-  $("#htitle").textContent = v.title;
-  $("#hmeta").textContent = single(v.cat);
-  $("#hplay").setAttribute("aria-label", "Play " + v.title);
-  $("#hplay").hidden = false;
-  $("#hplay").onclick = () => openAt(lead);
-  getX(v).then(info => {
+  getX(lead).then(info => {
     if (!info) return;
-    if (!v.poster && info.thumb) poster.src = info.thumb;
-    if (info.dur) $("#hmeta").textContent = single(v.cat) + ", " + fmtDur(info.dur);
+    if (!lead.poster && info.thumb) poster.src = info.thumb;
     if (reduceMotion || saveData) return; /* the still frame is enough */
     hvideo.addEventListener("playing", () => hvideo.classList.add("on"), { once: true });
-    attach(hvideo, info.bg, () => {
-      hvideo.classList.remove("on");
-      hvideo.removeAttribute("src");
-    });
+    attach(hvideo, info.bg, () => { hvideo.classList.remove("on"); hvideo.removeAttribute("src"); });
     heroPlay();
   });
   new IntersectionObserver(([e]) => {
     heroVisible = e.isIntersecting;
     heroVisible ? heroPlay() : hvideo.pause();
-  }).observe($("#screen"));
+  }).observe($("#top"));
 });
 
-/* ---------- shared ---------- */
-const PLAY_SVG = `<svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="18"/><path d="M15.5 12.5l10 6.5-10 6.5z"/></svg>`;
-/* tiles fade up the first time they enter the screen */
-const revealer = !reduceMotion && "IntersectionObserver" in window
-  ? new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add("in");
-      revealer.unobserve(e.target);
-    }), { rootMargin: "0px 0px -8% 0px" })
-  : null;
-if (revealer) document.documentElement.classList.add("js-reveal");
-function reveal(){
-  if (!revealer) return;
-  document.querySelectorAll("#grid .tile:not(.in)").forEach((t, n) => {
-    t.style.transitionDelay = (n % 3) * 70 + "ms";
-    revealer.observe(t);
-  });
-}
-
 /* ---------- work grid ---------- */
-const HL = "Highlights";
-const hasHL = VIDEOS.some(isHL);
-const cats = [...(hasHL ? [HL] : []), "All", ...new Set(VIDEOS.map(v => v.cat))];
-const filters = $("#awards");
-const anchorCategory = hash => hash === "#awards" && hasHL ? HL : "All";
-let active = anchorCategory(location.hash);
-let queue = [];
-const inCat = (v, c) => c === "All" || (c === HL ? isHL(v) : v.cat === c);
-
-function renderFilters(){
-  filters.innerHTML = cats.map(c => {
-    const n = VIDEOS.filter(v => inCat(v, c)).length;
-    const b = `<button class="f${c === HL ? " hl" : ""}" aria-pressed="${c===active}" data-c="${esc(c)}">${esc(c)}<span>${n}</span></button>`;
-    return c === HL ? b + `<span class="sep" aria-hidden="true"></span>` : b;
-  }).join("");
-}
-
-function tileHTML(v, i){
-  if (soon(v)) {
-    return `<button class="tile" disabled aria-label="${esc(v.title)}, coming soon">
-      <span class="thumb"><em>Coming soon</em></span>
-      <span class="meta"><b>${esc(v.title)}</b><span class="sub">${esc(single(v.cat))}</span></span>
-    </button>`;
-  }
-  return `<button class="tile" data-i="${i}" aria-label="Play ${esc(v.title)}">
-    <span class="thumb${v.poster ? "" : " wait"}"><img alt="" decoding="async"><span class="pi" aria-hidden="true">${PLAY_SVG}</span><span class="dur">${v.dur || ""}</span></span>
-    <span class="meta"><b translate="no">${esc(v.title)}</b><span class="sub">${esc(subline(v))}</span>${v.award ? `<span class="aw${v.award.won ? "" : " dim"}">${esc(v.award.label)}</span>` : ""}</span>
-  </button>`;
-}
-
-/* each tab shows the newest posts first, PAGE at a time; an X post id grows with time */
+const cats = ["All", ...new Set(VIDEOS.map(v => v.cat))];
+let active = "All", queue = [], list = [];
 const PAGE = 6;
-let shown = PAGE, list = [];
+let shown = PAGE;
+const inCat = (v, c) => c === "All" || v.cat === c;
+/* newest first; an X post id grows with time, and "coming soon" goes last */
 const newest = (a, b) => {
   const x = VIDEOS[a].tid, y = VIDEOS[b].tid;
-  if (!x || !y) return x ? -1 : y ? 1 : a - b; /* "coming soon" goes last */
+  if (!x || !y) return x ? -1 : y ? 1 : a - b;
   return x.length !== y.length ? y.length - x.length : y < x ? -1 : y > x ? 1 : 0;
 };
-function renderMore(){
-  const left = list.length - shown;
-  $("#more").hidden = left <= 0;
-  $("#morebtn").textContent = `Show ${Math.min(PAGE, left)} more`;
-  $("#morecount").textContent = `${Math.min(shown, list.length)} of ${list.length}`;
+function renderFilters(){
+  $("#filters").innerHTML = cats.map(c =>
+    `<button class="f" type="button" aria-pressed="${c === active}" data-c="${esc(c)}">${esc(c)}<sup>${VIDEOS.filter(v => inCat(v, c)).length}</sup></button>`).join("");
+}
+function tileHTML(v, i){
+  if (soon(v)) return `<button class="tile" type="button" disabled><span class="thumb"><em>Coming soon</em></span><h3 translate="no">${esc(v.title)}</h3><span class="mt"><span>${esc(single(v.cat))}</span></span></button>`;
+  return `<button class="tile" type="button" data-i="${i}" aria-label="Play ${esc(v.title)}"><span class="thumb"><img alt="" decoding="async"></span><h3 translate="no">${esc(v.title)}</h3>`
+    + `<span class="mt"><span>${esc(single(v.cat))}</span><span>${esc(v.date || "")}</span><span class="dur">${esc(v.dur || "")}</span>${v.award ? `<span class="aw">${esc(v.award.place + (v.award.what ? ", " + v.award.what : ""))}</span>` : ""}</span></button>`;
 }
 function renderGrid(append){
   if (!append) {
     list = VIDEOS.map((v, i) => i).filter(i => inCat(VIDEOS[i], active)).sort(newest);
-    queue = list.filter(i => !soon(VIDEOS[i])); /* the player still steps through the whole tab */
+    queue = list.filter(i => !soon(VIDEOS[i])); /* the player steps through the whole tab */
   }
   const from = append ? shown - PAGE : 0;
   const page = list.slice(from, shown);
   const html = page.map(i => tileHTML(VIDEOS[i], i)).join("");
   if (append) $("#grid").insertAdjacentHTML("beforeend", html); else $("#grid").innerHTML = html;
-  renderMore();
-  reveal();
+  const left = list.length - shown;
+  $("#more").hidden = left <= 0;
+  $("#morebtn").textContent = `Show ${Math.min(PAGE, left)} more`;
   page.forEach(i => {
     const v = VIDEOS[i];
     if (soon(v)) return;
     const tile = $(`.tile[data-i="${i}"]`);
-    const thumb = tile.querySelector(".thumb");
-    const img = thumb.querySelector("img");
+    const img = tile.querySelector("img");
     img.addEventListener("load", () => img.classList.add("on"));
     const media = getX(v);
-    function loadRemotePoster(){
-      media.then(info => {
-        thumb.classList.remove("wait");
-        if (info?.thumb) img.src = info.thumb;
-      });
-    }
-    if (v.poster) {
-      img.addEventListener("error", loadRemotePoster, { once: true });
-      img.src = v.poster;
-    } else {
-      loadRemotePoster();
-    }
+    const remote = () => media.then(info => { if (info?.thumb) img.src = info.thumb; });
+    if (v.poster) { img.addEventListener("error", remote, { once: true }); img.src = v.poster; }
+    else remote();
     media.then(info => {
       if (!v.dur && info?.dur) v.dur = fmtDur(info.dur);
       if (v.dur) tile.querySelector(".dur").textContent = v.dur;
     });
   });
 }
-
-function selectCategory(category) {
-  if (category === active) return;
-  active = category;
-  shown = PAGE;
-  filters.querySelectorAll(".f").forEach(button => {
-    button.setAttribute("aria-pressed", button.dataset.c === active);
-  });
-  renderGrid();
-}
-
 safely("work grid", () => {
-  $(".jump a[href='#awards']").hidden = !hasHL;
-  filters.addEventListener("click", e => {
+  $("#filters").addEventListener("click", e => {
     const b = e.target.closest(".f");
-    if (!b) return;
-    selectCategory(b.dataset.c);
-    const hash = active === HL ? "#awards" : "#work";
-    if (location.hash !== hash) history.replaceState(history.state, "", hash);
-  });
-  $(".jump").addEventListener("click", e => {
-    const link = e.target.closest("a");
-    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    if (link.hash === "#awards" || link.hash === "#work") {
-      selectCategory(anchorCategory(link.hash));
-    }
-  });
-  window.addEventListener("hashchange", () => {
-    const hash = location.hash;
-    if (!hash || hash === "#awards" || hash === "#work") selectCategory(anchorCategory(hash));
+    if (!b || b.dataset.c === active) return;
+    active = b.dataset.c;
+    shown = PAGE;
+    renderFilters();
+    renderGrid();
   });
   $("#morebtn").addEventListener("click", () => {
     const first = list[shown];
@@ -781,15 +540,32 @@ safely("work grid", () => {
     const t = e.target.closest(".tile[data-i]");
     if (t) openAt(+t.dataset.i);
   });
-  const total = VIDEOS.filter(v => !soon(v)).length;
-  $("#wcount").textContent = `${total} film${total === 1 ? "" : "s"}, newest first`;
   renderFilters();
   renderGrid();
 });
 
+/* ---------- recognition: the newest winning award ---------- */
+safely("recognition", () => {
+  const a = AWARDS.find(a => a.won) || AWARDS[0];
+  if (!a) { $("#navrec").hidden = true; return; }
+  const v = a.tid && VIDEOS.find(v => v.tid === a.tid);
+  const when = a.date ? new Date(a.date + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
+  $("#rbig").textContent = `${[a.place, a.what].filter(Boolean).join(", ")}${a.event ? " at the " + a.event : ""}${v ? ", for " + v.title : ""}.`;
+  const facts = [a.prize ? `${a.prize} prize` : "", a.by && when ? `announced by ${a.by} on ${when}` : ""].filter(Boolean).join(", ");
+  const links = [
+    a.proof ? `<a href="${esc(a.proof)}" target="_blank" rel="noopener">${esc((a.by ? a.by + "'s" : "Official") + " announcement")}</a>` : "",
+    a.more ? `<a href="${esc(a.more)}" target="_blank" rel="noopener">all winners</a>` : "",
+    v ? `<button type="button" id="rplay">watch the film</button>` : ""
+  ].filter(Boolean).join(", ");
+  $("#rd").innerHTML = (facts ? `<p>${esc(facts.charAt(0).toUpperCase() + facts.slice(1))}.</p>` : "") + (links ? `<p>${links}</p>` : "");
+  if (v) $("#rplay").onclick = () => openAt(VIDEOS.indexOf(v));
+  $("#recognition").hidden = false;
+});
+
 /* ---------- player ---------- */
-const page = [$("header.hero"), $("main"), $(".credits"), $("body > footer")].filter(Boolean);
+const page = [$("header.hero"), $("main"), $("#recognition"), $("#contact")].filter(Boolean);
 let cur = -1, lastFocus = null;
+const subline = v => [single(v.cat), v.date, v.dur].filter(Boolean).join(", ");
 
 function fail(v){
   const fr = $("#frame");
@@ -819,40 +595,35 @@ function mount(v, info){
   });
   vid.play().catch(() => {}); /* if the browser blocks autoplay, the play button is still there */
   if (!v.dur && info.dur) v.dur = fmtDur(info.dur);
-  $("#pmeta").textContent = subline(v) + (v.dur ? ", " + v.dur : "");
+  $("#pmeta").textContent = subline(v);
 }
 function openAt(i){
   const v = VIDEOS[i];
   if (!player.classList.contains("open")) lastFocus = document.activeElement;
   cur = i;
   $("#ptitle").textContent = v.title;
-  $("#pmeta").textContent = subline(v) + (v.dur ? ", " + v.dur : "");
+  $("#pmeta").textContent = subline(v);
   $("#pext").href = v.x;
   const aw = $("#paward"), a = v.award;
   aw.hidden = !a;
-  aw.innerHTML = a ? `<b>${esc(a.label)}${a.what ? ", " + esc(a.event) : ""}</b>`
-    + (a.proof ? `<a href="${esc(a.proof)}" target="_blank" rel="noopener">${esc(a.proofLabel || "Official announcement")}</a>` : "") : "";
+  aw.innerHTML = a ? `<span>${esc(a.label)}</span>` + (a.proof ? `<a href="${esc(a.proof)}" target="_blank" rel="noopener">Official announcement</a>` : "") : "";
   const pos = queue.indexOf(i);
-  $("#pcount").textContent = pos > -1 ? `${pos + 1} / ${queue.length}` : "";
   const multi = pos >= 0 && queue.length > 1;
+  $("#pcount").textContent = multi ? `${pos + 1} / ${queue.length}` : "";
   $("#pprev").hidden = !multi;
   $("#pnext").hidden = !multi;
-  $("#pcount").hidden = !multi;
   player.classList.add("open");
   player.setAttribute("aria-hidden", "false");
   page.forEach(el => el.inert = true);
   document.body.style.overflow = "hidden";
-  if (hvideo) hvideo.pause();
+  hvideo.pause();
   $("#pclose").focus();
-
   $("#pbox").style.removeProperty("--r");
   if (v.tid in xInfo) {
     mount(v, xInfo[v.tid]); /* already loaded: start right away, inside the click */
   } else {
     $("#frame").innerHTML = `<div class="wait">Loading video</div>`;
-    getX(v).then(info => {
-      if (cur === i && player.classList.contains("open")) mount(v, info);
-    });
+    getX(v).then(info => { if (cur === i && player.classList.contains("open")) mount(v, info); });
   }
 }
 function closePlayer(){
@@ -866,9 +637,8 @@ function closePlayer(){
   heroPlay();
 }
 function step(d){
-  if (queue.length < 2) return;
   const pos = queue.indexOf(cur);
-  if (pos < 0) return;
+  if (queue.length < 2 || pos < 0) return;
   openAt(queue[(pos + d + queue.length) % queue.length]);
 }
 safely("player", () => {
