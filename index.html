@@ -58,8 +58,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .top a{text-decoration:none;color:rgba(255,255,255,.75)}
 .top a:hover{color:#fff}
 .title{position:absolute;inset:0;padding-top:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
-.title h1{font-weight:600;font-size:clamp(3.4rem,9vw,8.5rem);line-height:.9;letter-spacing:-.06em}
-.title p{margin-top:clamp(14px,1.6vw,22px);padding:0 var(--pad);font-size:clamp(1rem,1.4vw,1.2rem);color:rgba(255,255,255,.82);letter-spacing:-.01em}
+.title h1{font-weight:600;font-size:clamp(2.6rem,6vw,5rem);line-height:.95;letter-spacing:-.05em}
+.title p{margin-top:12px;padding:0 var(--pad);font-size:clamp(.9rem,1.1vw,1rem);color:rgba(255,255,255,.82);letter-spacing:-.01em}
 @media (max-width:640px){
   .hero{height:25svh;min-height:210px}
   .title{padding-top:34px}
@@ -69,20 +69,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 /* ---------- work ---------- */
 #work{padding-top:clamp(28px,3.5vw,52px)}
 .wh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;padding:0 var(--pad) clamp(20px,3vw,36px)}
-.wh h2{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:500;line-height:1;letter-spacing:-.04em}
+.wh h2{font-size:1.25rem;font-weight:500;line-height:1.2;letter-spacing:-.02em}
 .filters{display:flex;gap:22px;flex-wrap:wrap}
 .f{color:var(--mid);padding:8px 0}
 .f:hover{color:var(--fg)}
 .f[aria-pressed="true"]{color:var(--fg);text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
 .f sup{font-size:.7em;margin-left:2px;font-variant-numeric:tabular-nums}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,72px) clamp(12px,1.6vw,24px);padding:0 var(--pad)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.5vw,48px) clamp(12px,1.6vw,24px);padding:0 var(--pad)}
 .tile{display:flex;flex-direction:column;gap:12px;width:100%}
 .thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0d0d0d;margin-bottom:6px}
 .thumb img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06);opacity:0;transition:opacity .4s,filter .6s,transform 1.2s var(--ease)}
 .thumb img.on{opacity:1}
 .thumb em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;color:var(--mid)}
-.tile h3{font-weight:500;font-size:clamp(1.15rem,1.8vw,1.5rem);line-height:1.15;letter-spacing:-.03em}
-.mt{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--mid);font-size:.95rem;font-variant-numeric:tabular-nums}
+.tile h3{font-weight:500;font-size:1.05rem;line-height:1.25;letter-spacing:-.01em}
+.mt{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--mid);font-size:.85rem;font-variant-numeric:tabular-nums}
 .mt .aw{color:var(--fg)}
 .tile[disabled]{cursor:default}
 .tile[disabled] h3{color:var(--mid)}
@@ -100,27 +100,28 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   .grid{gap:22px 10px}
   .tile{gap:6px}
   .thumb{margin-bottom:2px}
-  .tile h3{font-size:.95rem;letter-spacing:-.02em}
+  .tile h3{font-size:.9rem}
   .mt{gap:0 8px;font-size:.75rem}
 }
 
 /* ---------- recognition ---------- */
-#recognition{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);padding:clamp(88px,12vw,168px) var(--pad) 0}
-#recognition h2{font-size:.95rem;font-weight:400;color:var(--mid);grid-column:1/-1;margin-bottom:-1em}
-#recognition .big{font-size:clamp(1.8rem,4vw,3.4rem);font-weight:400;line-height:1.06;letter-spacing:-.045em}
-#recognition .d{color:var(--mid);max-width:42ch;align-self:end}
+#recognition{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);padding:clamp(72px,9vw,120px) var(--pad) 0}
+#recognition h2{font-size:1.25rem;font-weight:500;letter-spacing:-.02em;grid-column:1/-1;margin-bottom:-.5em}
+#recognition .big{font-size:clamp(1.2rem,1.8vw,1.5rem);font-weight:400;line-height:1.3;letter-spacing:-.02em;max-width:30ch}
+#recognition .d{color:var(--mid);font-size:.95rem;max-width:42ch;align-self:start;padding-top:.2em}
 #recognition .d p+p{margin-top:12px}
 #recognition .d a,#recognition .d button{color:var(--fg);text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
 @media (max-width:760px){#recognition{grid-template-columns:1fr}}
 
 /* ---------- contact ---------- */
-#contact{padding:clamp(120px,16vw,220px) var(--pad) 0}
-#contact .o{color:var(--mid)}
-#contact a.big{display:inline-block;margin-top:14px;font-size:clamp(2.6rem,8vw,7rem);font-weight:500;line-height:1;letter-spacing:-.06em;text-decoration-thickness:1px;text-underline-offset:.14em}
+#contact{padding:clamp(72px,9vw,120px) var(--pad) 0}
+#contact h2{font-size:1.25rem;font-weight:500;letter-spacing:-.02em}
+#contact .o{color:var(--mid);margin-top:6px;font-size:.95rem}
+#contact a.big{display:inline-block;margin-top:18px;font-size:clamp(1.2rem,1.8vw,1.5rem);font-weight:500;letter-spacing:-.02em;text-underline-offset:.2em}
 #contact a.big:hover{text-decoration-thickness:2px}
-.so{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;color:var(--mid)}
+.so{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:12px;color:var(--mid);font-size:.95rem}
 .so a:hover{color:var(--fg)}
-.partners{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;margin-top:clamp(88px,10vw,140px);padding-top:20px;border-top:1px solid var(--rule);color:var(--mid);font-size:.95rem;list-style:none}
+.partners{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;margin-top:clamp(64px,8vw,104px);padding-top:20px;border-top:1px solid var(--rule);color:var(--mid);font-size:.95rem;list-style:none}
 .partners a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg)}
 .partners .av{position:relative;width:26px;height:26px;flex:none;border-radius:50%;overflow:hidden;background:#1d1d1d}
 .partners .av img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .3s}
@@ -194,7 +195,8 @@ footer{display:flex;justify-content:space-between;gap:16px;padding:28px 0 32px;c
 </section>
 
 <section id="contact" aria-labelledby="cth">
-  <p class="o" id="cth">Open to commissions and collaborations.</p>
+  <h2 id="cth">Contact</h2>
+  <p class="o">Open to commissions and collaborations.</p>
   <a class="big" href="https://x.com/izesaki" target="_blank" rel="noopener">Message me on X</a>
   <div class="so"><span>Or find me on</span><a href="https://www.instagram.com/izesaki" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@izesaki" target="_blank" rel="noopener">TikTok</a></div>
   <ul class="partners" id="partners"><li>Partners</li></ul>
