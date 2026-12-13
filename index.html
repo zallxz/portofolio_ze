@@ -455,17 +455,17 @@ const AWARDS = [
   { place:"Award winner", what:"NEO JAPONISM video contest", event:"AI FUSION FES 2026 WINTER", by:"AI FUSION FES", date:"2026-12-12",
     film:"https://x.com/izesaki/status/2118238249613476007",
     proof:"https://x.com/ai_fusion_fes/status/2131700322808500636",
-    more:"https://x.com/izesaki/status/2131781971684786416", moreLabel:"My post",
+    more:"https://x.com/izesaki/status/2131781971684786416", moreLabel:"My post on X",
     image:"posters/award-ai-fusion-fes-2026-winter.webp",
-    about:"My short film Tokyo 2126, screened as 百年神, was one of seven award-winning films in the festival's video contest, themed NEO JAPONISM (Japanese tradition, the future and AI) and sponsored by TapNow. The winners were screened at the festival at VIZEL in Shibuya.",
+    about:"My short film Tokyo 2126, entered as 百年神, was one of seven award-winning films in the festival's NEO JAPONISM video contest, which blends Japanese tradition with the future and AI. The contest was sponsored by TapNow, and the winning films were shown at VIZEL in Shibuya.",
     notesLabel:"Entry details",
-    notes:["LONG section (30 seconds and over)","Entry No. 055","Award No. 02 of 07","Screened at VIZEL Shibuya"] },
+    notes:["LONG category (30 seconds or longer)","Entry No. 055","Award 2 of 7","Screened at VIZEL Shibuya"] },
   { place:"Finalist", what:"Family Friendly Stories", event:"Animation Imagination 2026", by:"Fairground", date:"2026-12-07",
     proof:"https://x.com/fairground_tv/status/2130025932551532859",
     more:"https://fairground.tv/watch/collections/animation-imagination-finalisits", moreLabel:"All finalists",
     watch:"https://fairground.tv/watch/6408659246112", watchTitle:"Lost Sock Brigade", watchMeta:"Short film, no dialogue", watchThumb:"posters/lost-sock-brigade.webp",
     image:"posters/award-fairground-animation-imagination-2026.webp",
-    about:"A worldwide AI animation contest by Fairground, sponsored by CapCut, with $15,000 in prizes across four categories. Out of 974 films, 12 reached the final. Lost Sock Brigade, a wordless felt-and-thread story about a lost sock and two odd-sock friends, was one of three finalists in Family Friendly Stories.",
+    about:"A worldwide AI animation contest by Fairground, sponsored by CapCut, with $15,000 in prizes across four categories. Of 974 films entered, 12 were named finalists, and my wordless felt-and-thread short Lost Sock Brigade was one of three in Family Friendly Stories.",
     stats:[["Entries","974"],["Finalists","12"]],
     notesLabel:"Judges",
     notes:["PJ Ace","Jordan Daniel Chesney","Reza Sixo Safai","Fred Grinstein","Chris Fryant","Jiaze Li","Tzujung Lin"] },
@@ -475,7 +475,7 @@ const AWARDS = [
     more:"https://x.com/openart_ai/status/2110452928737583398",
     page:"https://openart.ai/program/ad-awards/",
     image:"posters/award-openart-best-ugc-ad.webp",
-    about:"A worldwide contest for advertising made with AI, open from 10 to 30 September 2026, with 15 awards sharing a $50,000 prize pool. Best UGC Ad is the category for creator-led, social-first ads: talking to camera, testimonials, demos and direct response.",
+    about:"A worldwide contest for ads made with AI, with 15 awards sharing a $50,000 prize pool. My ad AIZE Remnant won Best UGC Ad, the category for creator-led, social-first ads such as talking to camera, testimonials and demos.",
     judged:["Creative idea","Advertising effectiveness","Execution","Storytelling","Visual craft"] },
 ];
 
@@ -845,14 +845,14 @@ safely("recognition", () => {
       ${[["Judged on", a.judged], [a.notesLabel || "Details", a.notes]].filter(c => c[1] && c[1].length).map(c => `<div class="jd"><p>${esc(c[0])}</p><ul>${c[1].map(j => `<li>${esc(j)}</li>`).join("")}</ul></div>`).join("")}
       <div class="side">
         ${facts.length ? `<dl>${facts.map(f => `<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join("")}</dl>` : ""}
-        ${!v && a.watch ? `<a class="film" href="${esc(a.watch)}" target="_blank" rel="noopener"><span class="thumb"><img alt="" class="on" src="${esc(a.watchThumb || a.image || "")}"><span class="pi" aria-hidden="true">${PLAY_SVG}</span></span><span><small>${a.won ? "Winning film" : "Film"}, on ${esc(new URL(a.watch).hostname.replace(/^www\./, ""))}</small><b translate="no">${esc(a.watchTitle || "Watch the film")}</b><span class="w">${esc(a.watchMeta || "")}</span></span></a>` : ""}
+        ${!v && a.watch ? `<a class="film" href="${esc(a.watch)}" target="_blank" rel="noopener"><span class="thumb"><img alt="" class="on" src="${esc(a.watchThumb || a.image || "")}"><span class="pi" aria-hidden="true">${PLAY_SVG}</span></span><span><small>Watch on ${esc(new URL(a.watch).hostname.replace(/^www\./, ""))}</small><b translate="no">${esc(a.watchTitle || "Watch the film")}</b><span class="w">${esc(a.watchMeta || "")}</span></span></a>` : ""}
         ${v ? `<button class="film" type="button" data-i="${i}" aria-label="Play ${esc(v.title)}"><span class="thumb"><img alt="" decoding="async"><span class="pi" aria-hidden="true">${PLAY_SVG}</span></span><span><small>${a.won ? "Winning film" : "Film"}</small><b translate="no">${esc(v.title)}</b><span class="w">${esc(single(v.cat))}${v.dur ? ", " + esc(v.dur) : ""}</span></span></button>` : ""}
         ${links.length ? `<div class="rl">${links.map(l => `<a class="btn" href="${esc(l[0])}" target="_blank" rel="noopener">${esc(l[1])}</a>`).join("")}</div>` : ""}
       </div>
     </article>`;
   }).join("");
   const wins = AWARDS.filter(a => a.won).length, rest = AWARDS.length - wins;
-  $("#reccount").textContent = [wins ? `${wins} win${wins === 1 ? "" : "s"}` : "", rest ? `${rest} more placement${rest === 1 ? "" : "s"}` : ""].filter(Boolean).join(", ");
+  $("#reccount").textContent = [wins ? `${wins} win${wins === 1 ? "" : "s"}` : "", rest ? (() => { const p = [...new Set(AWARDS.filter(a => !a.won).map(a => a.place.toLowerCase()))]; return p.length === 1 ? `${rest} ${p[0]}${rest === 1 ? "" : "s"}` : `${rest} other placement${rest === 1 ? "" : "s"}`; })() : ""].filter(Boolean).join(", ");
   $("#reclist").addEventListener("click", e => {
     const b = e.target.closest("button[data-i]");
     if (b) openAt(+b.dataset.i);
