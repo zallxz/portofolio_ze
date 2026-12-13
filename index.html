@@ -108,7 +108,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   .jump{width:100%;gap:24px;font-size:.9375rem}
   .jump a[href="#contact"]{margin-inline-start:auto;color:var(--cinema-text)}
   .socials{display:none}
-  .screen{height:auto;aspect-ratio:1;max-height:none;min-height:0}
+  .screen{height:30svh;max-height:none;min-height:200px}
   .title{font-size:12vw}
 }
 
@@ -143,9 +143,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .f:hover{color:var(--text)}
 .f[aria-pressed="true"]{color:var(--text);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:7px}
 .f span{margin-left:6px;font-size:.8em;font-variant-numeric:tabular-nums;color:var(--muted)}
-.f.hl{font-weight:700;font-stretch:112%}
-.f.hl::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:currentColor;vertical-align:.12em}
-.filters .sep{flex:none;width:1px;background:var(--line);margin:2px -6px}
 
 .grid{
   display:grid;
@@ -190,6 +187,47 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   .tile:not([disabled]):hover .pi svg{transform:none}
   .tile:not([disabled]):hover img{transform:scale(1.03)}
   .tile:not([disabled]):hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+}
+
+/* ---------- recognition: one entry per award, newest first ---------- */
+#recognition{margin-top:clamp(72px,9vw,120px)}
+#recognition .whead{border-bottom:1px solid var(--line)}
+.rec{display:grid;grid-template-columns:clamp(170px,16vw,220px) minmax(0,1.5fr) minmax(240px,1fr);grid-template-areas:"card hd side" "card about side" "card jd side" "card . side";grid-template-rows:auto auto auto 1fr;gap:0 clamp(20px,3vw,48px);padding:clamp(24px,3vw,40px) var(--pad);border-bottom:1px solid var(--line)}
+.rec .cl{grid-area:card;align-self:start}
+.rec .card{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;background:var(--raise)}
+.rec .hd{grid-area:hd}
+.rec .ev{font-size:.85rem;color:var(--muted)}
+.rec h3{margin-top:6px;font-size:clamp(1.35rem,2.2vw,1.85rem);font-weight:800;font-stretch:118%;line-height:1.04;letter-spacing:-.035em}
+.rec .about{grid-area:about;margin-top:12px;max-width:56ch;font-size:.92rem;color:var(--muted);line-height:1.6}
+.rec .jd{grid-area:jd;margin-top:16px}
+.rec .jd p{font-size:.75rem;color:var(--muted)}
+.rec .jd ul{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;list-style:none}
+.rec .jd li{padding:3px 10px;border:1px solid var(--line);border-radius:999px;font-size:.78rem}
+.rec .side{grid-area:side;display:flex;flex-direction:column;gap:16px;padding-left:clamp(20px,3vw,40px);border-left:1px solid var(--line)}
+.rec dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px}
+.rec dt{font-size:.75rem;color:var(--muted)}
+.rec dd{font-size:.9rem;font-weight:600;font-variant-numeric:tabular-nums}
+.rec .film{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:7px;border:1px solid var(--line);border-radius:6px;transition:border-color .2s}
+.rec .film:hover{border-color:var(--text)}
+.rec .film .thumb{border-radius:3px}
+.rec .film small{display:block;font-size:.72rem;color:var(--muted)}
+.rec .film b{display:block;font-size:.92rem;font-weight:600}
+.rec .film span.w{display:block;font-size:.78rem;color:var(--muted)}
+.rec .film .thumb .pi{opacity:1;background:rgba(0,0,0,.2)}
+.rec .film .thumb .pi svg{width:24px;height:24px;transform:none}
+.rec .rl{display:flex;flex-wrap:wrap;gap:6px}
+.rec .rl .btn{padding:6px 12px;font-size:.78rem}
+@media (max-width:1100px){
+  .rec{grid-template-columns:clamp(150px,20vw,200px) minmax(0,1fr);grid-template-areas:"card hd" "card about" "card jd" "card side";grid-template-rows:auto auto auto 1fr}
+  .rec .side{margin-top:20px;padding:18px 0 0;border-left:0;border-top:1px solid var(--line)}
+  .rec .film{max-width:360px}
+}
+@media (max-width:640px){
+  .rec{grid-template-columns:104px minmax(0,1fr);grid-template-areas:"card hd" "about about" "jd jd" "side side";grid-template-rows:auto;column-gap:16px}
+  .rec .hd{align-self:center}
+  .rec h3{font-size:1.3rem}
+  .rec .about{font-size:.88rem}
+  .rec .film{max-width:none}
 }
 
 /* ---------- end credits: the page closes the way it opened, on black ---------- */
@@ -281,7 +319,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   <div class="bar">
     <nav class="jump" aria-label="Sections">
       <a href="#work">Work</a>
-      <a href="#awards">Awards</a>
+      <a href="#recognition">Recognition</a>
       <a href="#contact">Contact</a>
     </nav>
     <nav class="socials" aria-label="Social">
@@ -309,12 +347,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 <main>
   <section id="work" aria-labelledby="workh">
     <div class="whead"><h2 id="workh">Selected work</h2><p id="wcount"></p></div>
-    <nav class="filters" id="awards" aria-label="Filter work"></nav>
+    <nav class="filters" id="filters" aria-label="Filter work"></nav>
     <div class="grid" id="grid"></div>
     <div class="more" id="more" hidden>
       <button class="btn" id="morebtn" type="button"></button>
       <span id="morecount"></span>
     </div>
+  </section>
+
+  <section id="recognition" aria-labelledby="rech" hidden>
+    <div class="whead"><h2 id="rech">Recognition</h2><p id="reccount"></p></div>
+    <div id="reclist"></div>
   </section>
 </main>
 
@@ -370,7 +413,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
    A line with x:"" shows as "Coming soon".
    poster = optional local cover. Without one, the thumbnail comes from X.
    mobilePoster = optional square still for the film when it leads the header.
-   Highlights shows films with a winning entry in AWARDS.
    Each tab shows the newest films first, six at a time.
    Awards are listed in AWARDS below and linked to a video by its post link.
 ======================================== */
@@ -390,19 +432,38 @@ const VIDEOS = [
 ];
 
 /* Awards, newest first. Only placements go here.
-   place = what you got: "Winner", "1st place", "2nd place", "3rd place", "Grand prize"
+   place = what you got: "Winner", "Award winner", "1st place", "Grand prize", or for a
+           placement that is not a win: "Finalist", "Shortlisted", "Honorable mention"
    what  = the category or role, e.g. "Best UGC Ad". Leave out if there is none.
    event = the competition or program;  by = who runs it (shown as "by OpenArt")
    prize = optional, e.g. "$3,000";  date = "YYYY-MM-DD"
    film  = optional link to your X post with the film, so the award shows on that video
    proof = link to the organizer's own post that names you. This is the part that
            makes it believable, so use their post, not yours, whenever one exists.
-   more  = optional second link, e.g. the full winners announcement */
+   more  = optional second link, e.g. the full winners announcement
+   moreLabel = optional text for that second link (default "All winners")
+   page  = optional link to the competition's own page
+   image = optional picture for the award, e.g. the organizer's winner card
+   about = optional sentence or two on the competition and the category
+   judged = optional list of what the entries were judged on
+   notes  = optional list of other short facts, shown under notesLabel (e.g. entry number) */
 const AWARDS = [
+  { place:"Award winner", what:"NEO JAPONISM video contest", event:"AI FUSION FES 2026 WINTER", by:"AI FUSION FES", date:"2026-12-12",
+    film:"https://x.com/izesaki/status/2118238249613476007",
+    proof:"https://x.com/ai_fusion_fes/status/2131700322808500636",
+    more:"https://x.com/izesaki/status/2131781971684786416", moreLabel:"My post",
+    image:"posters/award-ai-fusion-fes-2026-winter.webp",
+    about:"My short film Tokyo 2126, screened as 百年神, was one of seven award-winning films in the festival's video contest, themed NEO JAPONISM (Japanese tradition, the future and AI) and sponsored by TapNow. The winners were screened at the festival at VIZEL in Shibuya.",
+    notesLabel:"Entry details",
+    notes:["LONG section (30 seconds and over)","Entry No. 055","Award No. 02 of 07","Screened at VIZEL Shibuya"] },
   { place:"Winner", what:"Best UGC Ad", event:"OpenArt Ad Awards 2026", by:"OpenArt", prize:"$3,000", date:"2026-10-15",
     film:"https://x.com/izesaki/status/2102663694824186267",
     proof:"https://x.com/openart_ai/status/2110454998132031562",
-    more:"https://x.com/openart_ai/status/2110452928737583398" },
+    more:"https://x.com/openart_ai/status/2110452928737583398",
+    page:"https://openart.ai/program/ad-awards/",
+    image:"posters/award-openart-best-ugc-ad.webp",
+    about:"A worldwide contest for advertising made with AI, open from 10 to 30 September 2026, with 15 awards sharing a $50,000 prize pool. Best UGC Ad is the category for creator-led, social-first ads: talking to camera, testimonials, demos and direct response.",
+    judged:["Creative idea","Advertising effectiveness","Execution","Storytelling","Visual craft"] },
 ];
 
 /* Partners: handle = X username. The photo is refreshed from X automatically if it changes. */
@@ -428,7 +489,7 @@ VIDEOS.forEach(v => {
   if (m) { v.user = m[1]; v.tid = m[2]; v.date = postDate(m[2]); }
 });
 /* attach each award to its video, so tiles and the player can show it */
-const WON = /^(winner|1st|first|grand prize|gold|best)\b/i;
+const WON = /^(winner|award winner|1st|first|grand prize|gold|best)\b/i;
 AWARDS.forEach(a => {
   const m = String(a.film || "").match(X_RE);
   a.tid = m ? m[2] : "";
@@ -437,7 +498,6 @@ AWARDS.forEach(a => {
   const v = a.tid && VIDEOS.find(v => v.tid === a.tid);
   if (v && (!v.award || (a.won && !v.award.won))) v.award = a;
 });
-const isHL = v => Boolean(v.award?.won);
 const soon = v => !v.tid;
 const single = c => c.replace(/s$/, "");
 const subline = v => [single(v.cat), v.date].filter(Boolean).join(", ");
@@ -646,20 +706,16 @@ function reveal(){
 }
 
 /* ---------- work grid ---------- */
-const HL = "Highlights";
-const hasHL = VIDEOS.some(isHL);
-const cats = [...(hasHL ? [HL] : []), "All", ...new Set(VIDEOS.map(v => v.cat))];
-const filters = $("#awards");
-const anchorCategory = hash => hash === "#awards" && hasHL ? HL : "All";
-let active = anchorCategory(location.hash);
+const cats = ["All", ...new Set(VIDEOS.map(v => v.cat))];
+const filters = $("#filters");
+let active = "All";
 let queue = [];
-const inCat = (v, c) => c === "All" || (c === HL ? isHL(v) : v.cat === c);
+const inCat = (v, c) => c === "All" || v.cat === c;
 
 function renderFilters(){
   filters.innerHTML = cats.map(c => {
     const n = VIDEOS.filter(v => inCat(v, c)).length;
-    const b = `<button class="f${c === HL ? " hl" : ""}" aria-pressed="${c===active}" data-c="${esc(c)}">${esc(c)}<span>${n}</span></button>`;
-    return c === HL ? b + `<span class="sep" aria-hidden="true"></span>` : b;
+    return `<button class="f" aria-pressed="${c===active}" data-c="${esc(c)}">${esc(c)}<span>${n}</span></button>`;
   }).join("");
 }
 
@@ -739,24 +795,9 @@ function selectCategory(category) {
 }
 
 safely("work grid", () => {
-  $(".jump a[href='#awards']").hidden = !hasHL;
   filters.addEventListener("click", e => {
     const b = e.target.closest(".f");
-    if (!b) return;
-    selectCategory(b.dataset.c);
-    const hash = active === HL ? "#awards" : "#work";
-    if (location.hash !== hash) history.replaceState(history.state, "", hash);
-  });
-  $(".jump").addEventListener("click", e => {
-    const link = e.target.closest("a");
-    if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    if (link.hash === "#awards" || link.hash === "#work") {
-      selectCategory(anchorCategory(link.hash));
-    }
-  });
-  window.addEventListener("hashchange", () => {
-    const hash = location.hash;
-    if (!hash || hash === "#awards" || hash === "#work") selectCategory(anchorCategory(hash));
+    if (b) selectCategory(b.dataset.c);
   });
   $("#morebtn").addEventListener("click", () => {
     const first = list[shown];
@@ -773,6 +814,46 @@ safely("work grid", () => {
   $("#wcount").textContent = `${total} film${total === 1 ? "" : "s"}, newest first`;
   renderFilters();
   renderGrid();
+});
+
+/* ---------- recognition ---------- */
+safely("recognition", () => {
+  if (!AWARDS.length) { $(".jump a[href='#recognition']").hidden = true; return; }
+  const day = d => d ? new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+  $("#reclist").innerHTML = AWARDS.map(a => {
+    const i = a.tid ? VIDEOS.findIndex(v => v.tid === a.tid) : -1;
+    const v = i >= 0 ? VIDEOS[i] : null;
+    const facts = [["Prize", a.prize], ["Organizer", a.by], ["Announced", day(a.date)]].filter(f => f[1]);
+    const links = [[a.proof, (a.by ? a.by + "’s" : "Official") + " announcement"], [a.more, a.moreLabel || "All winners"], [a.page, "Competition page"]].filter(l => l[0]);
+    return `<article class="rec">
+      ${a.image ? `<a class="cl" href="${esc(a.proof || a.page || "#")}" target="_blank" rel="noopener"><img class="card" src="${esc(a.image)}" alt="${esc((a.by || "") + " " + [a.place, a.what].filter(Boolean).join(", ") + " card naming izesaki")}" loading="lazy"></a>` : `<span class="cl"></span>`}
+      <div class="hd"><p class="ev">${esc(a.event || "")}</p><h3>${esc([a.place, a.what].filter(Boolean).join(", "))}</h3></div>
+      ${a.about ? `<p class="about">${esc(a.about)}</p>` : ""}
+      ${[["Judged on", a.judged], [a.notesLabel || "Details", a.notes]].filter(c => c[1] && c[1].length).map(c => `<div class="jd"><p>${esc(c[0])}</p><ul>${c[1].map(j => `<li>${esc(j)}</li>`).join("")}</ul></div>`).join("")}
+      <div class="side">
+        ${facts.length ? `<dl>${facts.map(f => `<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join("")}</dl>` : ""}
+        ${v ? `<button class="film" type="button" data-i="${i}" aria-label="Play ${esc(v.title)}"><span class="thumb"><img alt="" decoding="async"><span class="pi" aria-hidden="true">${PLAY_SVG}</span></span><span><small>${a.won ? "Winning film" : "Film"}</small><b translate="no">${esc(v.title)}</b><span class="w">${esc(single(v.cat))}${v.dur ? ", " + esc(v.dur) : ""}</span></span></button>` : ""}
+        ${links.length ? `<div class="rl">${links.map(l => `<a class="btn" href="${esc(l[0])}" target="_blank" rel="noopener">${esc(l[1])}</a>`).join("")}</div>` : ""}
+      </div>
+    </article>`;
+  }).join("");
+  const wins = AWARDS.filter(a => a.won).length, rest = AWARDS.length - wins;
+  $("#reccount").textContent = [wins ? `${wins} win${wins === 1 ? "" : "s"}` : "", rest ? `${rest} more placement${rest === 1 ? "" : "s"}` : ""].filter(Boolean).join(", ");
+  $("#reclist").addEventListener("click", e => {
+    const b = e.target.closest("button[data-i]");
+    if (b) openAt(+b.dataset.i);
+  });
+  $("#reclist").querySelectorAll(".film").forEach(t => {
+    const v = VIDEOS[+t.dataset.i], img = t.querySelector("img");
+    img.addEventListener("load", () => img.classList.add("on"));
+    const remote = () => getX(v).then(info => {
+      if (info?.thumb && !img.src) img.src = info.thumb;
+      if (info?.dur && !v.dur) t.querySelector(".w").textContent = single(v.cat) + ", " + fmtDur(info.dur);
+    });
+    if (v.poster) { img.addEventListener("error", remote, { once: true }); img.src = v.poster; }
+    remote();
+  });
+  $("#recognition").hidden = false;
 });
 
 /* ---------- player ---------- */
