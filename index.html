@@ -209,6 +209,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .rec dd{font-size:.9rem;font-weight:600;font-variant-numeric:tabular-nums}
 .rec .film{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:7px;border:1px solid var(--line);border-radius:6px;transition:border-color .2s}
 .rec .film:hover{border-color:var(--text)}
+.rec a.film{text-decoration:none;color:inherit}
 .rec .film .thumb{border-radius:3px}
 .rec .film small{display:block;font-size:.72rem;color:var(--muted)}
 .rec .film b{display:block;font-size:.92rem;font-weight:600}
@@ -446,7 +447,10 @@ const VIDEOS = [
    image = optional picture for the award, e.g. the organizer's winner card
    about = optional sentence or two on the competition and the category
    judged = optional list of what the entries were judged on
-   notes  = optional list of other short facts, shown under notesLabel (e.g. entry number) */
+   notes  = optional list of other short facts, shown under notesLabel (e.g. entry number)
+   stats  = optional extra figures, e.g. [["Entries","974"]]
+   watch  = optional link to the film on another site, when it is not in VIDEOS;
+            watchTitle, watchMeta and watchThumb (a still) label it */
 const AWARDS = [
   { place:"Award winner", what:"NEO JAPONISM video contest", event:"AI FUSION FES 2026 WINTER", by:"AI FUSION FES", date:"2026-12-12",
     film:"https://x.com/izesaki/status/2118238249613476007",
@@ -456,6 +460,15 @@ const AWARDS = [
     about:"My short film Tokyo 2126, screened as 百年神, was one of seven award-winning films in the festival's video contest, themed NEO JAPONISM (Japanese tradition, the future and AI) and sponsored by TapNow. The winners were screened at the festival at VIZEL in Shibuya.",
     notesLabel:"Entry details",
     notes:["LONG section (30 seconds and over)","Entry No. 055","Award No. 02 of 07","Screened at VIZEL Shibuya"] },
+  { place:"Finalist", what:"Family Friendly Stories", event:"Animation Imagination 2026", by:"Fairground", date:"2026-12-07",
+    proof:"https://x.com/fairground_tv/status/2130025932551532859",
+    more:"https://fairground.tv/watch/collections/animation-imagination-finalisits", moreLabel:"All finalists",
+    watch:"https://fairground.tv/watch/6408659246112", watchTitle:"Lost Sock Brigade", watchMeta:"Short film, no dialogue", watchThumb:"posters/lost-sock-brigade.webp",
+    image:"posters/award-fairground-animation-imagination-2026.webp",
+    about:"A worldwide AI animation contest by Fairground, sponsored by CapCut, with $15,000 in prizes across four categories. Out of 974 films, 12 reached the final. Lost Sock Brigade, a wordless felt-and-thread story about a lost sock and two odd-sock friends, was one of three finalists in Family Friendly Stories.",
+    stats:[["Entries","974"],["Finalists","12"]],
+    notesLabel:"Judges",
+    notes:["PJ Ace","Jordan Daniel Chesney","Reza Sixo Safai","Fred Grinstein","Chris Fryant","Jiaze Li","Tzujung Lin"] },
   { place:"Winner", what:"Best UGC Ad", event:"OpenArt Ad Awards 2026", by:"OpenArt", prize:"$3,000", date:"2026-10-15",
     film:"https://x.com/izesaki/status/2102663694824186267",
     proof:"https://x.com/openart_ai/status/2110454998132031562",
@@ -823,7 +836,7 @@ safely("recognition", () => {
   $("#reclist").innerHTML = AWARDS.map(a => {
     const i = a.tid ? VIDEOS.findIndex(v => v.tid === a.tid) : -1;
     const v = i >= 0 ? VIDEOS[i] : null;
-    const facts = [["Prize", a.prize], ["Organizer", a.by], ["Announced", day(a.date)]].filter(f => f[1]);
+    const facts = [["Prize", a.prize], ["Organizer", a.by], ["Announced", day(a.date)], ...(a.stats || [])].filter(f => f[1]);
     const links = [[a.proof, (a.by ? a.by + "’s" : "Official") + " announcement"], [a.more, a.moreLabel || "All winners"], [a.page, "Competition page"]].filter(l => l[0]);
     return `<article class="rec">
       ${a.image ? `<a class="cl" href="${esc(a.proof || a.page || "#")}" target="_blank" rel="noopener"><img class="card" src="${esc(a.image)}" alt="${esc((a.by || "") + " " + [a.place, a.what].filter(Boolean).join(", ") + " card naming izesaki")}" loading="lazy"></a>` : `<span class="cl"></span>`}
@@ -832,6 +845,7 @@ safely("recognition", () => {
       ${[["Judged on", a.judged], [a.notesLabel || "Details", a.notes]].filter(c => c[1] && c[1].length).map(c => `<div class="jd"><p>${esc(c[0])}</p><ul>${c[1].map(j => `<li>${esc(j)}</li>`).join("")}</ul></div>`).join("")}
       <div class="side">
         ${facts.length ? `<dl>${facts.map(f => `<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join("")}</dl>` : ""}
+        ${!v && a.watch ? `<a class="film" href="${esc(a.watch)}" target="_blank" rel="noopener"><span class="thumb"><img alt="" class="on" src="${esc(a.watchThumb || a.image || "")}"><span class="pi" aria-hidden="true">${PLAY_SVG}</span></span><span><small>${a.won ? "Winning film" : "Film"}, on ${esc(new URL(a.watch).hostname.replace(/^www\./, ""))}</small><b translate="no">${esc(a.watchTitle || "Watch the film")}</b><span class="w">${esc(a.watchMeta || "")}</span></span></a>` : ""}
         ${v ? `<button class="film" type="button" data-i="${i}" aria-label="Play ${esc(v.title)}"><span class="thumb"><img alt="" decoding="async"><span class="pi" aria-hidden="true">${PLAY_SVG}</span></span><span><small>${a.won ? "Winning film" : "Film"}</small><b translate="no">${esc(v.title)}</b><span class="w">${esc(single(v.cat))}${v.dur ? ", " + esc(v.dur) : ""}</span></span></button>` : ""}
         ${links.length ? `<div class="rl">${links.map(l => `<a class="btn" href="${esc(l[0])}" target="_blank" rel="noopener">${esc(l[1])}</a>`).join("")}</div>` : ""}
       </div>
@@ -843,7 +857,7 @@ safely("recognition", () => {
     const b = e.target.closest("button[data-i]");
     if (b) openAt(+b.dataset.i);
   });
-  $("#reclist").querySelectorAll(".film").forEach(t => {
+  $("#reclist").querySelectorAll("button.film").forEach(t => {
     const v = VIDEOS[+t.dataset.i], img = t.querySelector("img");
     img.addEventListener("load", () => img.classList.add("on"));
     const remote = () => getX(v).then(info => {
