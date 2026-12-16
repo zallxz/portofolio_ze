@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T10:26:27.156Z",
+ "updated": "2026-12-16T21:05:40.837Z",
  "videos": {
   "2130928572890333512": {
    "mp4": [
@@ -248,12 +248,8 @@
   "2112272459194118215": {
    "mp4": [
     {
-     "url": "https://video.twimg.com/amplify_video/2112272428017836032/vid/avc1/320x568/_Umch8zOeb2GDjIh.mp4?tag=29",
-     "bitrate": 632000
-    },
-    {
-     "url": "https://video.twimg.com/amplify_video/2112272428017836032/vid/avc1/480x854/6Usx0LbcYNoO2idk.mp4?tag=29",
-     "bitrate": 950000
+     "url": "https://video.twimg.com/amplify_video/2112272428017836032/vid/avc1/480x854/6Usx0LbcYNoO2idk.mp4",
+     "bitrate": 0
     }
    ],
    "thumb": "https://pbs.twimg.com/amplify_video_thumb/2112272428017836032/img/FFVLUuaIEk7QfDyG.jpg",
