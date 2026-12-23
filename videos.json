@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T13:52:07.577Z",
+ "updated": "2026-12-23T22:59:01.930Z",
  "videos": {
   "2130928572890333512": {
    "mp4": [
@@ -196,8 +196,20 @@
   "2118238249613476007": {
    "mp4": [
     {
-     "url": "https://video.twimg.com/amplify_video/2118237222734639104/vid/avc1/1912x1080/8But1cM25PxRweMe.mp4",
-     "bitrate": 0
+     "url": "https://video.twimg.com/amplify_video/2118237222734639104/vid/avc1/478x270/Z5rsChQFDoMRRgWm.mp4?tag=29",
+     "bitrate": 256000
+    },
+    {
+     "url": "https://video.twimg.com/amplify_video/2118237222734639104/vid/avc1/636x360/-T215Uq_dcq5peUV.mp4?tag=29",
+     "bitrate": 832000
+    },
+    {
+     "url": "https://video.twimg.com/amplify_video/2118237222734639104/vid/avc1/1274x720/pJapLgdvxXL1sjr_.mp4?tag=29",
+     "bitrate": 2176000
+    },
+    {
+     "url": "https://video.twimg.com/amplify_video/2118237222734639104/vid/avc1/1912x1080/8But1cM25PxRweMe.mp4?tag=29",
+     "bitrate": 10368000
     }
    ],
    "thumb": "https://pbs.twimg.com/amplify_video_thumb/2118237222734639104/img/twCob1Nyk_h_UB_M.jpg",
